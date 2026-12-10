@@ -181,8 +181,6 @@ public class LuceneIndexService
                 };
                 writer.AddDocument(testrunDoc);
                 
-                var featureNameToIdMap = features.ToDictionary(f => f.Name, f => f.Id);
-                
                 foreach (var feature in features)
                 {
                     var featureDoc = new Document

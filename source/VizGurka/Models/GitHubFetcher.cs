@@ -21,27 +21,39 @@ public class GitHubFetcher
         public List<string> Repositories { get; set; }
     }
 
-    public class RunIdData
+    public class ProcessedArtifactsData
     {
-        public long RunId { get; set; }
+        public List<long> ArtifactIds { get; set; } = new();
+    }
+
+    public class RepositoryInfo
+    {
+        [JsonPropertyName("default_branch")]
+        public string DefaultBranch { get; set; }
     }
 
     public class WorkflowRunsResponse
     {
-        [JsonPropertyName("total_count")]
-        public int TotalCount { get; set; }
-    
         [JsonPropertyName("workflow_runs")]
-        public List<WorkflowRun> WorkflowRuns { get; set; }
+        public List<WorkflowRun> WorkflowRuns { get; set; } = new();
     }
 
     public class WorkflowRun
     {
         [JsonPropertyName("id")]
         public long Id { get; set; }
-    
-        [JsonPropertyName("created_at")]
-        public DateTime CreatedAt { get; set; }
+
+        [JsonPropertyName("workflow_id")]
+        public long WorkflowId { get; set; }
+    }
+
+    public class ArtifactWorkflowRun
+    {
+        [JsonPropertyName("id")]
+        public long Id { get; set; }
+
+        [JsonPropertyName("head_branch")]
+        public string HeadBranch { get; set; }
     }
 
     public class ArtifactsResponse
@@ -77,5 +89,8 @@ public class GitHubFetcher
     
         [JsonPropertyName("updated_at")]
         public DateTime UpdatedAt { get; set; }
+
+        [JsonPropertyName("workflow_run")]
+        public ArtifactWorkflowRun? WorkflowRun { get; set; }
     }
 }
